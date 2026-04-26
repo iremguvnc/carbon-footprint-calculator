@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Carbon Footprint Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+</head>
+<body>
+ 
+                          <!-- hamburger menü buton (her sayfada olacak) -->
+  <button class="menu-btn" id="menuBtn" onclick="toggleDrawer()">
+    <span></span><span></span><span></span>
+  </button>
+                           <!-- hamburger menü açılmış hali-->
+  <div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+  <nav class="drawer" id="drawer">
+    <div class="drawer-header">
+      <span class="drawer-logo">🌿 CFC</span>
+      <button class="drawer-close" onclick="closeDrawer()">✕</button>
+    </div>
+    <ul class="drawer-menu">
+      <li>
+        <button onclick="showPage('home')" class="drawer-item">
+          <span class="drawer-icon">🏠</span> Home
+        </button>
+      </li>
+      <li>
+        <button onclick="showPage('input')" class="drawer-item">
+          <span class="drawer-icon">📝</span> Input
+        </button>
+      </li>
+      <li>
+        <button onclick="showPage('calculator')" class="drawer-item">
+          <span class="drawer-icon">📊</span> Calculator
+        </button>
+      </li>
+    </ul>
+  </nav>
+                                 <!-- ilk sayfa (home kısım)-->
+  <section class="page active" id="page-home">
+    <div class="hero-bg">
+      <div class="hero-circle c1"></div>
+      <div class="hero-circle c2"></div>
+      <div class="hero-circle c3"></div>
+    </div>
+    <div class="hero-content">
+      <h1 class="hero-title">Carbon Footprint<br><span>Calculator</span></h1>
+      <p class="hero-desc">
+        A carbon footprint represents the total amount of greenhouse gases that an individual, organization, or product releases directly or indirectly into the atmosphere. Transportation, energy consumption, dietary habits, and waste management are the primary sources of these emissions.
+      </p>
+      <p class="hero-desc">
+        If you want to track your carbon footprint and raise environmental awareness, you can start calculating your carbon footprint by clicking the button below!
+      </p>
+      <div class="info-cards">
+        <div class="info-card">
+          <div class="info-card-icon">🚗</div>
+          <h3>Transportation</h3>
+          <p>Reduce your car use, opt for public transport and cycling.</p>
+        </div>
+        <div class="info-card">
+          <div class="info-card-icon">⚡</div>
+          <h3>Energy</h3>
+          <p>Switch to renewable energy sources and prevent unnecessary consumption.</p>
+        </div>
+        <div class="info-card">
+          <div class="info-card-icon">🥦</div>
+          <h3>Food</h3>
+          <p>A plant-based diet significantly reduces carbon emissions.</p>
+        </div>
+        <div class="info-card">
+          <div class="info-card-icon">♻️</div>
+          <h3>Waste</h3>
+          <p>Recycle, avoid single-use plastics.</p>
+        </div>
+      </div>
+      <button class="cta-btn" onclick="showPage('input')">Start to Calculate →</button>
+    </div>
+  </section>
+ 
+                                 <!-- ikinci sayfa (input ksım)-->
+  <section class="page" id="page-input">
+    <div class="page-header">
+      <h2 class="page-title">Input</h2>
+      <p class="page-subtitle">To calculate your carbon footprint, please fill in the fields below.</p>
+    </div>
+
+    <div class="grid-2x2">
+ 
+                                <!-- *****transport***** -->
+      <div class="card" data-category="transport">
+        <div class="card-header">
+          <span class="card-icon">🚌</span>
+          <h3>Transportation</h3>
+        </div>
+        <div class="field-group">
+          <p>Select Transportation Type:</p>
+          <select id="transportType">
+            <option value="">— select —</option>
+            <option value="0.20">Road (0.20 kg CO₂/km)</option>
+            <option value="0.04">Rail (0.04 kg CO₂/km)</option>
+            <option value="0.13">Sea (0.13 kg CO₂/km)</option>
+            <option value="0.25">Air (0.25 kg CO₂/km)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <p>Enter the distance value (km):</p>
+          <input type="number" id="transportKm" placeholder="please enter km" min="0" />
+        </div>
+        <div class="card-result" id="transportResult">— kg CO₂</div>
+      </div>
+                                <!-- ********enerji********* -->
+      <div class="card" data-category="energy">
+        <div class="card-header">
+          <span class="card-icon">💡</span>
+          <h3>Energy</h3>
+        </div>
+        <div class="field-group">
+          <p>Select Energy Type:</p>
+          <select id="energyType">
+            <option value="">— select —</option>
+            <option value="0.50">Electric (0.50 kg CO₂/kWh)</option>
+            <option value="0.20">Gas (0.20 kg CO₂/kWh)</option>
+            <option value="0.35">Water (0.35 kg CO₂/kWh)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <p>Enter the consumption value (kWh):</p>
+          <input type="number" id="energyKwh" placeholder="please enter kWh" min="0" />
+        </div>
+        <div class="card-result" id="energyResult">— kg CO₂</div>
+      </div>
+ 
+                                    <!-- ******* yemek *********** -->
+      <div class="card" data-category="food">
+        <div class="card-header">
+          <span class="card-icon">🍽️</span>
+          <h3>Food</h3>
+        </div>
+        <div class="field-group">
+          <p>Select Food Type:</p>
+          <select id="foodType">
+            <option value="">— select —</option>
+            <option value="8.0">Omnivor (8.0 kg CO₂/day)</option>
+            <option value="4.5">Vegetarian (4.5 kg CO₂/day)</option>
+            <option value="3.0">Vegan (3.0 kg CO₂/day)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <p>Enter the number of days:</p>
+          <input type="number" id="foodDays" placeholder="please enter day" min="0" />
+        </div>
+        <div class="card-result" id="foodResult">— kg CO₂</div>
+      </div>
+ 
+                                 <!-- ******** atık ******** -->
+      <div class="card" data-category="waste">
+        <div class="card-header">
+          <span class="card-icon">🗑️</span>
+          <h3>Waste</h3>
+        </div>
+        <div class="field-group">
+          <p>Select Waste Type:</p>
+          <select id="wasteType">
+            <option value="">— select —</option>
+            <option value="-0.60">Recycle (-0.60 kg CO₂/kg)</option>
+            <option value="0.05">Genaral Waste (0.05 kg CO₂/kg)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <p>Enter the quantity value (kg):</p>
+          <input type="number" id="wasteKg" placeholder="please enter kg" min="0" />
+        </div>
+        <div class="card-result" id="wasteResult">— kg CO₂</div>
+      </div>
+ 
+    </div>                              <!-- /grid-2x2 -->
+ 
+    <div class="input-actions">
+      <button class="cta-btn" onclick="calculateAll()">Calculate & Go to Results →</button>
+    </div>
+  </section>
+ 
+                                     <!-- üçüncü sayfa (calculator) -->
+  <section class="page" id="page-calculator">
+    <div class="page-header">
+      <h2 class="page-title">Calculator</h2>
+      <p class="page-subtitle">Carbon footprint calculation summary</p>
+    </div>
+ 
+    <div class="results-container">
+ 
+                                        <!-- bildirge  -->
+      <div class="result-breakdown">
+        <div class="result-row">
+          <span class="res-label"><span class="res-icon">🚌</span> Transportation</span>
+          <span class="res-value" id="res-transport">0.00 kg CO₂</span>
+        </div>
+        <div class="result-row">
+          <span class="res-label"><span class="res-icon">💡</span> Energy</span>
+          <span class="res-value" id="res-energy">0.00 kg CO₂</span>
+        </div>
+        <div class="result-row">
+          <span class="res-label"><span class="res-icon">🍽️</span> Food</span>
+          <span class="res-value" id="res-food">0.00 kg CO₂</span>
+        </div>
+        <div class="result-row">
+          <span class="res-label"><span class="res-icon">🗑️</span> Waste</span>
+          <span class="res-value" id="res-waste">0.00 kg CO₂</span>
+        </div>
+        <div class="result-row total-row">
+          <span class="res-label">🌍 Total Carbon Footprint</span>
+          <span class="res-value" id="res-total">0.00 kg CO₂</span>
+        </div>
+      </div>
+                                    <!-- gösterge(gauge) -->
+      <div class="gauge-wrapper">
+        <svg class="gauge-svg" viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+          <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#e8e8e8" stroke-width="14" stroke-linecap="round"/>
+          <path id="gaugePath" d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#4ade80" stroke-width="14" stroke-linecap="round" stroke-dasharray="251.2" stroke-dashoffset="251.2"/>
+          <text x="100" y="95" text-anchor="middle" class="gauge-text" id="gaugeText">0</text>
+          <text x="100" y="112" text-anchor="middle" class="gauge-sub">kg CO₂</text>
+        </svg>
+      </div>
+                                        <!-- mesaj için -->
+      <div class="feedback-card" id="feedbackCard">
+        <div class="feedback-emoji" id="feedbackEmoji">🌿</div>
+        <h3 id="feedbackTitle">Enter your values and calculate!</h3>
+        <p id="feedbackText">Return here after entering your value on the input page.</p>
+        <ul class="tips-list" id="tipsList"></ul>
+      </div>
+      <div class="input-actions">
+        <button class="cta-btn secondary" onclick="showPage('input')">← Edit Value</button>
+      </div>
+    </div>
+  </section>
+  <script src="script.js"></script>
+</body>
+</html>
